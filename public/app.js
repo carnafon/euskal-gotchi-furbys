@@ -9,7 +9,7 @@
     gaixo:        { label: "GAIXO · ENFERMO",   short: "Enfermo",   emoji: "🤒", fx: ["💀", "✚", "39.5°C!"],  icon: 3 },
     jaten:        { label: "JATEN · COMIENDO",  short: "Comiendo",  emoji: "🍖", fx: ["🍖", "♥", "NYAM!"],    icon: 0 },
     triste:       { label: "TRISTE · TRISTE",   short: "Triste",    emoji: "💧", fx: ["💧", "💧", "SNIF..."], icon: 5 },
-    garbi:        { label: "GARBI · ASEO",      short: "Limpio",    emoji: "🫧", fx: ["🫧", "✨", "GARBI!"],  icon: 4 },
+    garbi:        { label: "GARBI · ASEO",      short: "Limpio",    emoji: "🧼", fx: ["✨", "🧼", "GARBI!"],  icon: 4 },
     maiteminduta: { label: "MAITE · ENAMORADO", short: "Enamorado", emoji: "💖", fx: ["💖", "♥", "MAITE!"],   icon: 5 },
     beldurtuta:   { label: "BELDUR · ASUSTADO", short: "Asustado",  emoji: "⚡", fx: ["⚡", "!", "AAAH!"],    icon: 5 },
   };
@@ -336,7 +336,7 @@
       selectedSlot = 4;
       setTempMood("garbi", 4400);
       playTone([[587, 0.06], [740, 0.06], [880, 0.11]]);
-      showBubble("Garbi-garbi! 🫧");
+      showBubble("Garbi-garbi! ✨");
       logEvent(`¡Baño espumoso! ${pet.name} brilla de limpio.`);
     } else if (action === "love") {
       st.happy = clamp(st.happy + 18);
@@ -496,8 +496,12 @@
     setBar("barHealth", "valHealth", st.health);
 
     // Tabs
-    document.getElementById("tabPlay").classList.toggle("active", mode === "play");
-    document.getElementById("tabStudio").classList.toggle("active", mode === "studio");
+    const tabPlay = document.getElementById("tabPlay");
+    const tabStudio = document.getElementById("tabStudio");
+    tabPlay.classList.toggle("active", mode === "play");
+    tabStudio.classList.toggle("active", mode === "studio");
+    tabPlay.setAttribute("aria-selected", String(mode === "play"));
+    tabStudio.setAttribute("aria-selected", String(mode === "studio"));
     document.getElementById("playPanel").classList.toggle("hidden", mode !== "play");
     document.getElementById("studioPanel").classList.toggle("hidden", mode !== "studio");
 
