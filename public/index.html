@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Euskal-Gotchi · Tamagotchi de Furbys Euskaldunes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">EUSKAL-GOTCHI</span>
+      <div>
+        <h1>Tamagotchi de Furbys Euskaldunes</h1>
+        <p class="subtitle">10 Furbys · 10 Emociones · 31 Vídeos Vivos con IA</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div class="shell-picker" aria-label="Color de carcasa">
+        <button class="swatch active" data-shell="ikurrina" title="Verde Euskal"></button>
+        <button class="swatch" data-shell="txapela" title="Rojo Txapela"></button>
+        <button class="swatch" data-shell="donostia" title="Azul La Concha"></button>
+        <button class="swatch" data-shell="guggenheim" title="Titanio Bilbo"></button>
+        <button class="swatch" data-shell="eguzkilore" title="Oro Eguzkilore"></button>
+      </div>
+      <button id="soundBtn" class="pill-btn" type="button">🔇 Sonido: OFF</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Column: Physical Handheld Tamagotchi Device -->
+    <section class="device-column">
+      <div class="keychain-ring" aria-hidden="true"></div>
+      <div id="eggShell" class="egg shell-ikurrina">
+        <div class="egg-header">
+          <span class="egg-logo">EUSKAL-GOTCHI 98</span>
+          <span id="alertLed" class="alert-led" title="Indicador de atención"></span>
+        </div>
+
+        <div class="lcd-bezel">
+          <div id="lcdScreen" class="lcd-screen">
+            <!-- Top LCD HUD -->
+            <div class="lcd-hud">
+              <span id="hudName">LAUBURU</span>
+              <span id="hudMood">POZIK · FELIZ</span>
+            </div>
+
+            <!-- Hearts + Level + Alert -->
+            <div class="lcd-subhud">
+              <span id="hudHearts" class="hud-hearts">♥♥♥♥</span>
+              <span id="hudMeta" class="hud-meta">NV 1 · 100%</span>
+            </div>
+
+            <!-- Main Live Video Stage -->
+            <div id="petStage" class="lcd-stage" title="Haz clic para mimar a tu Furby">
+              <video id="petVideo" autoplay loop muted playsinline preload="auto"></video>
+              <div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
+              <div id="speechBubble" class="speech-bubble hidden"></div>
+
+              <!-- Optional Mini-Game Overlay -->
+              <div id="miniGame" class="minigame hidden">
+                <div class="mg-title">¿EZKERRA ALA ESKUINA?</div>
+                <div id="mgPrompt" class="mg-sub">Adivina hacia dónde mirará</div>
+                <div class="mg-btns">
+                  <button type="button" class="mg-choice" data-dir="left">◀ IZQ</button>
+                  <button type="button" class="mg-choice" data-dir="right">DER ▶</button>
+                </div>
+                <div id="mgResult" class="mg-result"></div>
+              </div>
+            </div>
+
+            <!-- Bottom 6-Icon Classic Tamagotchi Bar -->
+            <div id="iconBar" class="lcd-icons" role="toolbar" aria-label="Menú Tamagotchi">
+              <button type="button" class="lcd-icon" data-slot="0" title="Comer / Pintxo">COM</button>
+              <button type="button" class="lcd-icon" data-slot="1" title="Luz / Dormir">LUZ</button>
+              <button type="button" class="lcd-icon" data-slot="2" title="Jugar / Dantzan">JUE</button>
+              <button type="button" class="lcd-icon" data-slot="3" title="Medicina">MED</button>
+              <button type="button" class="lcd-icon" data-slot="4" title="Baño / Aseo">ASEO</button>
+              <button type="button" class="lcd-icon active" data-slot="5" title="Mimos / Ánimo">ANIMO</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Physical Tactile A / B / C Buttons -->
+        <div class="abc-row">
+          <div class="abc-wrap">
+            <button id="btnA" class="abc-btn" type="button" aria-label="Botón A: Elegir icono">A</button>
+            <span>SELEC</span>
+          </div>
+          <div class="abc-wrap abc-center">
+            <button id="btnB" class="abc-btn" type="button" aria-label="Botón B: Confirmar acción">B</button>
+            <span>OK</span>
+          </div>
+          <div class="abc-wrap">
+            <button id="btnC" class="abc-btn" type="button" aria-label="Botón C: Mimar o cancelar">C</button>
+            <span>MIMAR</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="kbd-hint">Teclado: <kbd>A</kbd> seleccionar · <kbd>B</kbd> confirmar · <kbd>C</kbd> mimar · clic en pantalla para acariciar</p>
+    </section>
+
+    <!-- Right Column: Game Care Panel + Emotions Studio + 10-Furby Roster -->
+    <section class="deck-column">
+      <!-- Mode Switcher -->
+      <div class="mode-tabs" role="tablist">
+        <button id="tabPlay" class="tab-btn active" type="button" role="tab" aria-selected="true">🎮 Modo Tamagotchi</button>
+        <button id="tabStudio" class="tab-btn" type="button" role="tab" aria-selected="false">🎬 Galería de Emociones (31 vídeos)</button>
+      </div>
+
+      <!-- PLAY MODE PANEL -->
+      <div id="playPanel" class="card">
+        <div class="card-head">
+          <h2>Estado vital de <span id="statPetTitle">Lauburu</span></h2>
+          <div class="head-badges">
+            <span id="xpBadge" class="tag">0 XP</span>
+            <button id="resetPetBtn" class="mini-link" type="button" title="Reiniciar estadísticas">Reiniciar</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-label"><span>🍖 Hambre (Gosea)</span><strong id="valHunger">85%</strong></div>
+            <div class="bar"><div id="barHunger" class="fill"></div></div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label"><span>♥ Felicidad (Poza)</span><strong id="valHappy">90%</strong></div>
+            <div class="bar"><div id="barHappy" class="fill"></div></div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label"><span>⚡ Energía (Energia)</span><strong id="valEnergy">88%</strong></div>
+            <div class="bar"><div id="barEnergy" class="fill"></div></div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label"><span>🫧 Higiene (Garbi)</span><strong id="valHygiene">92%</strong></div>
+            <div class="bar"><div id="barHygiene" class="fill"></div></div>
+          </div>
+          <div class="stat-item stat-wide">
+            <div class="stat-label"><span>✚ Salud (Osasuna)</span><strong id="valHealth">100%</strong></div>
+            <div class="bar"><div id="barHealth" class="fill"></div></div>
+          </div>
+        </div>
+
+        <h3 class="section-label">Cuidados e interacciones</h3>
+        <div class="actions-grid">
+          <button class="act-btn" data-action="feed" type="button"><span>🍢</span><div><strong>Dar Pintxo</strong><small>+Hambre · Comiendo</small></div></button>
+          <button class="act-btn" data-action="play" type="button"><span>🎵</span><div><strong>Dantzan / Juego</strong><small>+Felicidad · Minijuego</small></div></button>
+          <button class="act-btn" data-action="sleep" type="button"><span>🌙</span><div><strong id="sleepBtnLabel">Apagar Luz</strong><small>+Energía · Dormir</small></div></button>
+          <button class="act-btn" data-action="heal" type="button"><span>💊</span><div><strong>Medicina</strong><small>Cura fiebre · +Salud</small></div></button>
+          <button class="act-btn" data-action="bath" type="button"><span>🫧</span><div><strong>Baño / Aseo</strong><small>+Higiene · Burbujas</small></div></button>
+          <button class="act-btn" data-action="love" type="button"><span>💖</span><div><strong>Mimar</strong><small>+Felicidad · Enamorado</small></div></button>
+        </div>
+
+        <div class="demo-strip">
+          <span class="demo-label">Probar eventos:</span>
+          <button class="chip-btn" data-demo="sick" type="button">🤒 Enfermar</button>
+          <button class="chip-btn" data-demo="scare" type="button">😱 ¡Bú! Asustar</button>
+          <button class="chip-btn" data-demo="hungry" type="button">💢 Dar Hambre</button>
+          <button class="chip-btn" data-demo="sad" type="button">💧 Poner Triste</button>
+        </div>
+
+        <div id="eventLog" class="event-log" aria-live="polite">
+          Kaixo! Cuida a tu Furby euskaldun o prueba sus emociones.
+        </div>
+      </div>
+
+      <!-- STUDIO / EMOTIONS GALLERY PANEL -->
+      <div id="studioPanel" class="card hidden">
+        <div class="card-head">
+          <h2>Emociones de <span id="studioPetTitle">Lauburu</span></h2>
+          <span id="studioClipBadge" class="tag">10 vídeos</span>
+        </div>
+        <p class="studio-desc">
+          Haz clic en cualquier emoción para ver su vídeo real en la pantalla LCD. Las marcadas con <strong>★</strong> tienen clip propio grabado para este Furby; las demás muestran su animación adaptada.
+        </p>
+        <div id="emotionButtons" class="emotion-grid"></div>
+      </div>
+
+      <!-- 10-FURBY ROSTER -->
+      <div class="card">
+        <div class="card-head">
+          <h2>Colección de los 10 Furbys Euskaldunes</h2>
+          <span class="tag">Guardado local</span>
+        </div>
+        <div id="rosterGrid" class="roster-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Euskal-Gotchi · Creado con 10 Furbys Euskaldunes y 31 animaciones reales (Wan 2.2 + LTX-Video)</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

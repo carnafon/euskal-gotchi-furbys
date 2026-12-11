@@ -1,0 +1,12 @@
+{
+  "name": "euskal-gotchi-furbys",
+  "version": "1.0.0",
+  "description": "Tamagotchi web interactivo de 10 Furbys Euskaldunes con 31 vídeos emocionales reales (Wan 2.2 + LTX-Video), listo para Render.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
